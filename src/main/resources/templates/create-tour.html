@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Tour</title>
+</head>
+<body>
+
+<h2>Create Tour</h2>
+
+<form th:action="@{/tour/create}"
+      th:object="${tour}"
+      method="post">
+
+    <!-- Fix lỗi IntelliJ -->
+    <!--/*@thymesVar id="tour" type="com.example.b5_ss08_it210.dto.TourDto"*/-->
+
+    <!-- Tour Code -->
+    <div>
+        <label>Tour Code:</label><br>
+        <input type="text" th:field="*{tourCode}" />
+        <p th:errors="*{tourCode}" style="color:red"></p>
+    </div>
+
+    <!-- Adult Price -->
+    <div>
+        <label>Adult Price:</label><br>
+        <input type="number" th:field="*{adultPrice}" />
+        <p th:errors="*{adultPrice}" style="color:red"></p>
+    </div>
+
+    <!-- Child Price -->
+    <div>
+        <label>Child Price:</label><br>
+        <input type="number" th:field="*{childPrice}" />
+        <p th:errors="*{childPrice}" style="color:red"></p>
+    </div>
+
+    <!-- Start Date -->
+    <div>
+        <label>Start Date:</label><br>
+        <input type="date" th:field="*{startDate}" />
+        <p th:errors="*{startDate}" style="color:red"></p>
+    </div>
+
+    <!-- End Date -->
+    <div>
+        <label>End Date:</label><br>
+        <input type="date" th:field="*{endDate}" />
+        <p th:errors="*{endDate}" style="color:red"></p>
+    </div>
+
+    <br>
+    <button type="submit">Create Tour</button>
+
+</form>
+
+</body>
+</html>
